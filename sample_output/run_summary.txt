@@ -1,0 +1,19 @@
+urdf_audit run summary
+=======================
+
+urdf_audit version: 1.0.0
+
+This summary reports counts only. It does not assert that either
+robot 'works' or is safe -- see smoke_test_report.md for the full
+four-section report and its hedged language.
+
+robot: broken_field_bot (data/broken_robot.urdf)
+  total findings: 10
+  by severity: fail=5 warn=3 info=2
+  by section: confirmed=8 likely=1 unverified=0 additional_data=1
+
+robot: clean_arm_bot (data/clean_robot.urdf)
+  total findings: 1
+  by severity: fail=0 warn=0 info=1
+  by section: confirmed=1 likely=0 unverified=0 additional_data=0
+

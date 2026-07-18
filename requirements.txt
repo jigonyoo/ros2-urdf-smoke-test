@@ -1,0 +1,4 @@
+# No third-party dependencies. urdf_audit is pure Python 3 standard library
+# (xml.etree.ElementTree, argparse, csv, hashlib, unittest, ...).
+# This file is intentionally empty of packages -- it exists so
+# `pip install -r requirements.txt` is a documented no-op in CI/Docker.

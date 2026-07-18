@@ -1,0 +1,35 @@
+Repro steps
+===========
+
+1. Regenerate this sample_output/ directory:
+
+     python3 run_demo.py
+
+2. Run the audit directly on either sample URDF:
+
+     python3 -m urdf_audit.run data/broken_robot.urdf --mesh-root data --out-md /tmp/report.md --out-csv /tmp/findings.csv
+     python3 -m urdf_audit.run data/clean_robot.urdf  --mesh-root data --out-md /tmp/report.md --out-csv /tmp/findings.csv
+
+3. Run the test suite:
+
+     python3 -m unittest discover -s tests -v
+
+4. Confirm determinism (byte-identical output across runs):
+
+     python3 run_demo.py && md5sum sample_output/* > /tmp/run1.md5
+     python3 run_demo.py && md5sum sample_output/* > /tmp/run2.md5
+     diff /tmp/run1.md5 /tmp/run2.md5   # expect no diff
+
+5. Confirm no network dependency:
+
+     grep -RnE '^\s*(import|from)\s+(requests|urllib|socket|http|openai)' urdf_audit/
+     # expect no matches
+
+Notes:
+  - This script never deletes sample_output/; it only creates the
+    directory if missing and overwrites files in place. Safe to run
+    repeatedly, including in environments where directory deletion
+    is blocked.
+  - No network access is used or required anywhere in this project.
+  - No ROS installation is required; parsing uses only
+    xml.etree.ElementTree from the Python standard library.

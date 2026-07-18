@@ -1,0 +1,9 @@
+services:
+  urdf-audit:
+    build: .
+    image: ros2-urdf-smoke-test:latest
+    container_name: ros2-urdf-smoke-test
+    network_mode: none
+    volumes:
+      - ./sample_output:/app/sample_output
+    command: ["python3", "run_demo.py"]
