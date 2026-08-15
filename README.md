@@ -1,8 +1,16 @@
 # ros2-urdf-smoke-test
 
-**URDF Smoke Test & Structural Audit** -- sample #3 in a freelance
-data/robotics-ops "bridge" code-sample series (after `ros2-bag-data-audit`
-and `ros2-ci-bridge`).
+**URDF Smoke Test & Structural Audit** -- statically validates a robot
+description over its parsed XML: link/joint tree integrity (every parent and
+child actually declared, exactly one root link, no cycles, no orphan links),
+duplicate link and joint names, referenced mesh files checked for presence
+under a supplied `--mesh-root`, inertial sanity heuristics, and joint limits
+on revolute/prismatic joints. Every finding is filed into exactly one of
+four buckets -- confirmed evidence, likely causes, unverified hypotheses,
+additional data required -- so a report never quietly upgrades a guess into
+a fact. It answers "is this URDF structurally sane enough to load"; it does
+**not** answer "does the robot work," and it never invokes ROS or xacro
+itself (xacro is assumed already expanded upstream).
 
 Given a robot description (URDF -- xacro is assumed already expanded
 upstream, e.g. by a `xacro` toolchain on a machine that has ROS; this tool
